@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-white text-night-900 font-sans;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  }
+
+  ::selection {
+    @apply bg-aerys-200 text-aerys-900;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-6 md:px-12 lg:px-20 xl:px-32;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full
+           bg-night-900 text-white text-sm font-medium tracking-wide
+           hover:bg-night-800 active:scale-95
+           transition-all duration-200 ease-out;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full
+           border border-night-200 text-night-700 text-sm font-medium tracking-wide
+           hover:border-night-400 hover:text-night-900
+           transition-all duration-200 ease-out;
+  }
+
+  .tag-pill {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full
+           bg-night-50 text-night-600 text-xs font-medium tracking-widest uppercase;
+  }
+
+  .card-glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/60 rounded-3xl shadow-xl;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-aerys-600 to-aerys-400;
+  }
+
+  .gradient-text-dark {
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-night-900 via-night-700 to-night-500;
+  }
+}

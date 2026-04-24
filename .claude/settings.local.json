@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir \"C:/CEO-Davi-Projects/aerys-site\")",
+      "Bash(npm create:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(netstat -ano)",
+      "Bash(xargs ls *)",
+      "Bash(shopify theme *)"
+    ]
+  }
+}

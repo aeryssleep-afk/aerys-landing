@@ -1,0 +1,587 @@
+{% comment %}
+  AERYS™ Hero Section — Shopify Custom Section
+  ─────────────────────────────────────────────
+  HOW TO USE:
+  1. Shopify Admin → Online Store → Themes → Customize
+  2. Add Section → "Custom Liquid" (or paste directly into a section file)
+  3. Copy everything below and paste it in.
+  4. Upload your video to Admin → Content → Files and paste the CDN URL in the section settings.
+{% endcomment %}
+
+<style>
+  /* ── Color tokens (exact match to AERYS™ Tailwind config) ── */
+  .aerys-hero {
+    --aerys-400: #5f91ff;
+    --aerys-600: #1e4aff;
+    --night-50:  #eef0f6;
+    --night-100: #d5d9e8;
+    --night-200: #adb3d0;
+    --night-400: #56608e;
+    --night-500: #3a4270;
+    --night-600: #2c3360;
+    --night-700: #1e2448;
+    --night-800: #141830;
+    --night-900: #0a0c1a;
+    --night-950: #06080f;
+  }
+
+  /* ── Keyframes ── */
+  @keyframes aerys-fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0);     }
+  }
+  @keyframes aerys-fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes aerys-float {
+    0%, 100% { transform: translateY(0px);   }
+    50%      { transform: translateY(-12px); }
+  }
+  @keyframes aerys-pulse-slow {
+    0%, 100% { opacity: 1;   }
+    50%      { opacity: 0.5; }
+  }
+  @keyframes aerys-bounce {
+    0%, 100% { transform: translateY(0);    animation-timing-function: cubic-bezier(0.8,0,1,1); }
+    50%      { transform: translateY(-8px); animation-timing-function: cubic-bezier(0,0,0.2,1); }
+  }
+
+  /* ── Section shell ── */
+  .aerys-hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    background: #ffffff;
+    font-family: "SF Pro Display", "Inter", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    box-sizing: border-box;
+  }
+  .aerys-hero *, .aerys-hero *::before, .aerys-hero *::after {
+    box-sizing: inherit;
+  }
+
+  /* ── Background glows ── */
+  .aerys-hero__bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .aerys-hero__glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+  }
+  .aerys-hero__glow--1 {
+    top: -10rem; right: -10rem;
+    width: 43.75rem; height: 43.75rem;
+    background: rgba(224, 234, 255, 0.5);
+  }
+  .aerys-hero__glow--2 {
+    top: 33%; left: -15rem;
+    width: 37.5rem; height: 37.5rem;
+    background: rgba(238, 240, 246, 0.8);
+  }
+  .aerys-hero__glow--3 {
+    bottom: 0; right: 25%;
+    width: 25rem; height: 25rem;
+    background: rgba(240, 244, 255, 0.6);
+  }
+
+  /* ── Content wrapper ── */
+  .aerys-hero__inner {
+    position: relative;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 8rem 1.5rem 5rem;
+    width: 100%;
+  }
+  @media (min-width: 768px)  { .aerys-hero__inner { padding-left: 3rem;  padding-right: 3rem;  } }
+  @media (min-width: 1024px) { .aerys-hero__inner { padding-left: 5rem;  padding-right: 5rem;  } }
+  @media (min-width: 1280px) { .aerys-hero__inner { padding-left: 8rem;  padding-right: 8rem;  } }
+
+  /* ── Two-column grid ── */
+  .aerys-hero__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (min-width: 1024px) {
+    .aerys-hero__grid { grid-template-columns: 1fr 1fr; gap: 4rem; }
+  }
+
+  /* ── Left: Copy ── */
+  .aerys-hero__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    animation: aerys-fadeUp 0.8s ease both;
+  }
+
+  /* Pill */
+  .aerys-hero__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    padding: 0.375rem 0.875rem;
+    border-radius: 9999px;
+    border: 1px solid var(--night-200);
+    background: var(--night-50);
+    color: var(--night-600);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .aerys-hero__pill-dot {
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 50%;
+    background: #10b981;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  /* Headline */
+  .aerys-hero__h1 {
+    font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    color: var(--night-950);
+    text-wrap: balance;
+    margin: 0;
+  }
+  .aerys-hero__gradient {
+    background: linear-gradient(to right, var(--aerys-600), var(--aerys-400));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Body */
+  .aerys-hero__body {
+    font-size: 1.125rem;
+    color: var(--night-500);
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 32rem;
+    margin: 0;
+  }
+
+  /* CTA row */
+  .aerys-hero__cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+  }
+  .aerys-hero__btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem 2.5rem;
+    border-radius: 9999px;
+    background: var(--night-900);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .aerys-hero__btn-primary:hover  { background: var(--night-800); color: #fff; }
+  .aerys-hero__btn-primary:active { transform: scale(0.95); }
+  .aerys-hero__btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    border-radius: 9999px;
+    border: 1px solid var(--night-200);
+    color: var(--night-700);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    background: transparent;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .aerys-hero__btn-ghost:hover { border-color: var(--night-400); color: var(--night-900); }
+
+  /* Stats */
+  .aerys-hero__stats {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding-top: 0.5rem;
+  }
+  .aerys-hero__stat { display: flex; flex-direction: column; }
+  .aerys-hero__stat-value {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--night-900);
+    letter-spacing: -0.03em;
+  }
+  .aerys-hero__stat-label {
+    font-size: 0.75rem;
+    color: var(--night-400);
+    line-height: 1.4;
+    margin-top: 0.125rem;
+  }
+
+  /* HSA/FSA */
+  .aerys-hero__hsa-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 0.25rem;
+  }
+  .aerys-hero__hsa-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--night-200);
+    background: #ffffff;
+    color: var(--night-600);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .aerys-hero__hsa-note {
+    color: var(--night-400);
+    font-size: 0.75rem;
+  }
+
+  /* ── Right: Visual ── */
+  .aerys-hero__visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: aerys-fadeIn 1.2s ease both;
+  }
+  .aerys-hero__glow-ring {
+    position: absolute;
+    width: 20rem; height: 20rem;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(192, 213, 255, 0.5), rgba(224, 234, 255, 0.2));
+    filter: blur(40px);
+    animation: aerys-pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  .aerys-hero__float-wrap {
+    position: relative;
+    z-index: 10;
+    animation: aerys-float 6s ease-in-out infinite;
+  }
+
+  /* Video card */
+  .aerys-hero__video-card {
+    width: 18rem;
+    height: 24rem;
+    border-radius: 2.5rem;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(6, 8, 15, 0.35);
+    position: relative;
+    background: var(--night-950);
+  }
+  .aerys-hero__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .aerys-hero__video-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(6, 8, 15, 0.9), transparent);
+    padding: 3rem 1.5rem 1.5rem;
+  }
+  .aerys-hero__brand-sub {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.625rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-family: monospace;
+    margin: 0 0 0.125rem;
+  }
+  .aerys-hero__brand-name {
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.125rem;
+  }
+  .aerys-hero__brand-note {
+    color: rgba(255,255,255,0.4);
+    font-size: 0.75rem;
+    margin: 0;
+  }
+
+  /* Floating badges */
+  .aerys-hero__badge {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 1rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    padding: 0.5rem 1rem;
+  }
+  .aerys-hero__badge--tr { top: -1rem;    right: -1rem; }
+  .aerys-hero__badge--bl { bottom: -1rem; left:  -1rem; }
+  .aerys-hero__badge-label {
+    font-size: 0.75rem;
+    color: var(--night-500);
+    font-weight: 500;
+    margin: 0;
+    line-height: 1.4;
+  }
+  .aerys-hero__badge-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.2;
+  }
+  .aerys-hero__badge-value--green { color: #059669; }
+  .aerys-hero__badge-value--blue  { color: var(--aerys-600); }
+
+  /* Scroll hint */
+  .aerys-hero__scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0.4;
+    animation: aerys-bounce 1s infinite;
+    pointer-events: none;
+  }
+  .aerys-hero__scroll-text {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--night-400);
+  }
+</style>
+
+<section class="aerys-hero">
+
+  <!-- Background glows -->
+  <div class="aerys-hero__bg" aria-hidden="true">
+    <div class="aerys-hero__glow aerys-hero__glow--1"></div>
+    <div class="aerys-hero__glow aerys-hero__glow--2"></div>
+    <div class="aerys-hero__glow aerys-hero__glow--3"></div>
+  </div>
+
+  <div class="aerys-hero__inner">
+    <div class="aerys-hero__grid">
+
+      <!-- ── Left: Copy ── -->
+      <div class="aerys-hero__copy">
+
+        <span class="aerys-hero__pill">
+          <span class="aerys-hero__pill-dot" aria-hidden="true"></span>
+          {{ section.settings.pill_text }}
+        </span>
+
+        <h1 class="aerys-hero__h1">
+          {{ section.settings.headline_line1 }}<br>
+          <span class="aerys-hero__gradient">{{ section.settings.headline_line2 }}</span>
+        </h1>
+
+        <p class="aerys-hero__body">{{ section.settings.body_text }}</p>
+
+        <div class="aerys-hero__cta-row">
+          <a href="{{ section.settings.cta_primary_url }}" class="aerys-hero__btn-primary">
+            {{ section.settings.cta_primary_text }}
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="{{ section.settings.cta_secondary_url }}" class="aerys-hero__btn-ghost">
+            {{ section.settings.cta_secondary_text }}
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="aerys-hero__stats">
+          <div class="aerys-hero__stat">
+            <span class="aerys-hero__stat-value">2×</span>
+            <span class="aerys-hero__stat-label">gentler than alternatives</span>
+          </div>
+          <div class="aerys-hero__stat">
+            <span class="aerys-hero__stat-value">0%</span>
+            <span class="aerys-hero__stat-label">residue on removal</span>
+          </div>
+          <div class="aerys-hero__stat">
+            <span class="aerys-hero__stat-value">30-night</span>
+            <span class="aerys-hero__stat-label">risk-free trial</span>
+          </div>
+        </div>
+
+        <!-- HSA / FSA -->
+        <div class="aerys-hero__hsa-row">
+          <span class="aerys-hero__hsa-badge">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <rect x="1" y="2" width="10" height="8" rx="1.5" stroke="currentColor" stroke-width="1"/>
+              <path d="M4 6h4M6 4v4" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+            </svg>
+            HSA / FSA Eligible
+          </span>
+          <span class="aerys-hero__hsa-note">Use pre-tax dollars</span>
+        </div>
+
+      </div>
+
+      <!-- ── Right: Video + Floating badges ── -->
+      <div class="aerys-hero__visual">
+        <div class="aerys-hero__glow-ring" aria-hidden="true"></div>
+
+        <div class="aerys-hero__float-wrap">
+
+          <!-- Video card -->
+          <div class="aerys-hero__video-card">
+            <video
+              class="aerys-hero__video"
+              src="{{ section.settings.video_url }}"
+              autoplay
+              muted
+              loop
+              playsinline
+            ></video>
+            <div class="aerys-hero__video-overlay">
+              <p class="aerys-hero__brand-sub">Zero-Residue Technology™</p>
+              <p class="aerys-hero__brand-name">AERYS™ Tape</p>
+              <p class="aerys-hero__brand-note">Medical-Grade · Beard-Safe</p>
+            </div>
+          </div>
+
+          <!-- Badge top-right: Skin Irritation -->
+          <div class="aerys-hero__badge aerys-hero__badge--tr">
+            <p class="aerys-hero__badge-label">Skin Irritation</p>
+            <p class="aerys-hero__badge-value aerys-hero__badge-value--green">Zero</p>
+          </div>
+
+          <!-- Badge bottom-left: Nasal Airflow -->
+          <div class="aerys-hero__badge aerys-hero__badge--bl">
+            <p class="aerys-hero__badge-label">Nasal Airflow</p>
+            <p class="aerys-hero__badge-value aerys-hero__badge-value--blue">+82%</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="aerys-hero__scroll" aria-hidden="true">
+    <span class="aerys-hero__scroll-text">Scroll</span>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M8 3v10M4 9l4 4 4-4" stroke="#1e2448" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+</section>
+
+{% schema %}
+{
+  "name": "AERYS™ Hero",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Pill badge"
+    },
+    {
+      "type": "text",
+      "id": "pill_text",
+      "label": "Top pill text",
+      "default": "Medical-Grade Silicone · Skin-Safe Promise™"
+    },
+    {
+      "type": "header",
+      "content": "Headline"
+    },
+    {
+      "type": "text",
+      "id": "headline_line1",
+      "label": "Line 1 (dark)",
+      "default": "Stop Waking Up Tired."
+    },
+    {
+      "type": "text",
+      "id": "headline_line2",
+      "label": "Line 2 (gradient blue)",
+      "default": "Protect Your Jawline."
+    },
+    {
+      "type": "textarea",
+      "id": "body_text",
+      "label": "Body paragraph",
+      "default": "The Medical-Grade tape that's 2× gentler on skin. No rashes, no residue, no pain — just elite-level recovery, every night."
+    },
+    {
+      "type": "header",
+      "content": "Call to action"
+    },
+    {
+      "type": "text",
+      "id": "cta_primary_text",
+      "label": "Primary button text",
+      "default": "Get My 30-Night Risk-Free Trial"
+    },
+    {
+      "type": "url",
+      "id": "cta_primary_url",
+      "label": "Primary button URL"
+    },
+    {
+      "type": "text",
+      "id": "cta_secondary_text",
+      "label": "Secondary button text",
+      "default": "How It Works"
+    },
+    {
+      "type": "url",
+      "id": "cta_secondary_url",
+      "label": "Secondary button URL"
+    },
+    {
+      "type": "header",
+      "content": "Hero video"
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Video URL",
+      "info": "Upload to Shopify Admin → Content → Files. Copy the CDN URL and paste it here.",
+      "default": "https://cdn.shopify.com/s/files/1/YOUR-STORE/files/hero-tutorial.mp4"
+    }
+  ],
+  "presets": [
+    {
+      "name": "AERYS™ Hero"
+    }
+  ]
+}
+{% endschema %}
